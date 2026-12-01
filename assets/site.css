@@ -113,6 +113,7 @@ a:active { color: var(--ink); }
 .byline { margin-top: .2rem; color: var(--quiet); font-size: .94rem; }
 .description { margin-top: .52rem; max-width: 41em; }
 .description:lang(en) { max-width: 67ch; }
+#battery .description:lang(zh) { text-wrap: balance; }
 .results { list-style: none; display: grid; gap: .12rem; margin-top: .65rem; }
 .results li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; font-size: .98rem; }
 .results li span { color: var(--quiet); }
