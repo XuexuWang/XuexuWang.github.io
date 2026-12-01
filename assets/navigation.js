@@ -61,3 +61,26 @@
   });
   syncLink();
 })();
+
+(() => {
+  const stats = document.querySelector('[data-hit-src]');
+  if (stats && location.origin === 'https://xuexuwang.github.io') {
+    const badge = new Image();
+    badge.alt = stats.textContent.trim();
+    badge.height = 20;
+    badge.referrerPolicy = 'no-referrer';
+    badge.addEventListener('load', () => stats.replaceChildren(badge), {once: true});
+    badge.src = stats.dataset.hitSrc;
+  }
+
+  const qr = document.querySelector('.qr-share');
+  document.addEventListener('click', event => {
+    if (qr.open && !qr.contains(event.target)) qr.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && qr.open) {
+      qr.open = false;
+      qr.querySelector('summary').focus();
+    }
+  });
+})();

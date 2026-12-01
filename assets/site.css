@@ -133,8 +133,14 @@ a:active { color: var(--ink); }
 .footer-content { display: flex; gap: .65rem 1.7rem; flex-wrap: wrap; align-items: baseline; padding-bottom: 1.6rem; }
 .footer-content h2 { margin: 0; }
 .contact-link { overflow-wrap: anywhere; }
-.colophon { border-top: 1px solid var(--line); justify-content: space-between; gap: .6rem; color: var(--quiet); font-size: .84rem; padding-block: .95rem 1.5rem; }
+.colophon { border-top: 1px solid var(--line); justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; color: var(--quiet); font-size: .84rem; padding-block: .95rem 1.5rem; }
+.colophon-group { display: flex; align-items: center; gap: .85rem; }
 .colophon a { color: var(--quiet); min-height: 2rem; display: inline-flex; align-items: center; }
+.visit-stats img { display: block; height: 20px; width: auto; }
+.qr-share { position: relative; }
+.qr-share summary { cursor: pointer; line-height: 2rem; }
+.qr-share summary:hover { color: var(--blue-hover); }
+.qr-share img { position: absolute; z-index: 2; right: 0; bottom: calc(100% + .25rem); width: 148px; height: 148px; box-shadow: 0 0 0 1px var(--line); }
 @media (max-width: 47rem) {
   :root { --rail: 6.4rem; --gap: 1.1rem; }
   .course-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -166,6 +172,10 @@ a:active { color: var(--ink); }
   .project-head, .award-line { column-gap: .72rem; }
   .award + .award { margin-top: .68rem; }
   .contact-link { font-size: .95rem; }
+}
+@media (max-width: 30rem) {
+  .colophon-group { width: 100%; justify-content: space-between; }
+  .qr-share img { left: 0; right: auto; }
 }
 @media (max-width: 25rem) {
   .hero { grid-template-columns: minmax(0,1fr) 6.25rem; }
